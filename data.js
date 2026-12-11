@@ -1,0 +1,25 @@
+export const categories = [
+  { id: "places", label: "Places & infrastructure", color: "#6f9b8b" },
+  { id: "culture", label: "Culture & knowledge", color: "#c49a55" },
+  { id: "environment", label: "Environment", color: "#4b9b72" },
+  { id: "social", label: "Community needs", color: "#d17a66" },
+  { id: "wildlife", label: "Wildlife & biodiversity", color: "#7d91c7" },
+  { id: "solutions", label: "Solutions & initiatives", color: "#54a6a0" },
+  { id: "research", label: "Research & evidence", color: "#a18bc4" }
+];
+
+export const records = [
+  { id:"p1", name:"Patan Durbar Square", category:"culture", type:"Historic place", area:"Lalitpur, Nepal", coords:[85.325,27.672], status:"Community submitted", verified:false, summary:"A historic urban square surrounded by traditional Newar architecture, courtyards and active community life.", detail:"A dense cultural and public-space landscape. This demo record is a starting point for documenting the place, its surrounding neighbourhoods and ongoing conservation work.", updated:"Demo record · Dec 2026", source:"Prototype content; verify with local sources before publication." },
+  { id:"p2", name:"Khokana", category:"culture", type:"Living settlement", area:"Lalitpur, Nepal", coords:[85.297,27.644], status:"Needs review", verified:false, summary:"A historic settlement known for its traditional streetscape and community knowledge.", detail:"Potential documentation topics include local livelihoods, built heritage, public spaces and community-led initiatives. Do not assume a practice is endangered without evidence.", updated:"Demo record · Dec 2026", source:"Prototype research candidate; local validation required." },
+  { id:"p3", name:"Bhaktapur Pottery Square", category:"culture", type:"Craft & knowledge", area:"Bhaktapur, Nepal", coords:[85.428,27.672], status:"Community submitted", verified:false, summary:"A public space associated with pottery-making and local craft knowledge.", detail:"A useful starting point for documenting workshops, craft processes, practitioners who consent to be listed, and the wider local economy.", updated:"Demo record · Dec 2026", source:"Prototype content; verify details and obtain consent." },
+  { id:"p4", name:"Bagmati river corridor", category:"environment", type:"Environmental observation area", area:"Kathmandu Valley, Nepal", coords:[85.319,27.694], status:"Needs evidence", verified:false, summary:"A broad river corridor where water quality and riverbank conditions may be researched.", detail:"This is not a confirmed pollution alert. Add dated measurements, monitoring organisation, sampling location and methodology before publishing a specific claim.", updated:"No field observation attached", source:"Research placeholder; not an environmental finding." },
+  { id:"p5", name:"Community learning initiative", category:"solutions", type:"Education initiative", area:"Kathmandu, Nepal", coords:[85.337,27.706], status:"Example listing", verified:false, summary:"Example profile showing how a local learning programme could be represented.", detail:"Replace this placeholder with a real organisation, contact route, programme description, service area and evidence of current activity.", updated:"Example listing", source:"Fictional demonstration record." },
+  { id:"p6", name:"Shivapuri–Nagarjun area", category:"wildlife", type:"Protected landscape", area:"Kathmandu, Nepal", coords:[85.365,27.79], status:"Reference candidate", verified:false, summary:"A protected landscape candidate for biodiversity, habitat and conservation information.", detail:"Species observations and sensitive habitat locations should only be published at an appropriate precision and with reliable source references.", updated:"Demo record · Dec 2026", source:"Reference candidate; use official conservation datasets." },
+  { id:"p7", name:"Public health facility", category:"places", type:"Public service example", area:"Kathmandu, Nepal", coords:[85.314,27.713], status:"Example listing", verified:false, summary:"Demonstration marker for a public service location.", detail:"Replace with an actual facility record and confirm its name, location, services and opening information from an authoritative source.", updated:"Example listing", source:"Fictional demonstration record." },
+  { id:"p8", name:"Urban green-space study", category:"research", type:"Research project", area:"Kathmandu Valley, Nepal", coords:[85.35,27.685], status:"Research candidate", verified:false, summary:"Example research layer entry for mapping urban green-space access.", detail:"A published research record should include authors, date, methodology, geographic coverage, dataset licence and a link to the original publication.", updated:"Example listing", source:"Fictional demonstration record." }
+];
+
+export const mapGeoJSON = {
+  type:"FeatureCollection",
+  features:records.map(r=>({type:"Feature",geometry:{type:"Point",coordinates:r.coords},properties:{id:r.id,category:r.category,name:r.name}}))
+};
