@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/Users/DELL/Downloads/chandragiri-heritage-map%20(4).html -->
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Chandragiri &amp; Kalanki Heritage Map</title>
+    <link rel="stylesheet" href="./Chandragiri &amp; Kalanki Heritage Map demo_files/leaflet.min.css">
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            display: flex;
+            height: 100vh
+        }
+
+        #side {
+            width: 300px;
+            padding: 12px;
+            overflow: auto;
+            background: #fff8ee;
+            border-right: 1px solid #e0cfae
+        }
+
+        #map {
+            flex: 1
+        }
+
+        h1 {
+            font-size: 18px;
+            margin: 0 0 6px
+        }
+
+        h3 {
+            margin: 14px 0 6px;
+            font-size: 14px
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            margin: 3px 0;
+            padding: 6px;
+            border: 1px solid #cbb;
+            border-radius: 6px;
+            font: inherit
+        }
+
+        button {
+            background: #b4492a;
+            color: #fff;
+            border: 0;
+            padding: 7px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 2px 0
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            color: #fff
+        }
+
+        .ok {
+            background: #2e7d32
+        }
+
+        .todo {
+            background: #c77700
+        }
+
+        .item {
+            padding: 5px;
+            border-bottom: 1px solid #eadcc0;
+            cursor: pointer;
+            font-size: 13px
+        }
+
+        #modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000a;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center
+        }
+
+        #box {
+            background: #fff;
+            width: min(900px, 95vw);
+            border-radius: 10px;
+            padding: 12px;
+            max-height: 95vh;
+            overflow: auto
+        }
+
+        #cv {
+            width: 100%;
+            height: 340px;
+            background: linear-gradient(#bde0ff, #f6ecd6);
+            border-radius: 8px
+        }
+
+        .note {
+            font-size: 12px;
+            color: #7a4b00;
+            background: #fff3d6;
+            padding: 6px;
+            border-radius: 6px
+        }
+
+        @media(max-width:700px) {
+            body {
+                flex-direction: column-reverse
+            }
+
+            #side {
+                width: 100%;
+                height: 40vh
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="side">
+        <h1>🛕 Chandragiri &amp; Kalanki Heritage</h1>
+        <div class="note">Starter entries are <b>unverified placeholders</b>. Replace coordinates (use GPS on site) and
+            history with sources you collect, then change status to "verified".</div>
+        <h3>Places</h3>
+        <div id="list">
+            <div class="item">Bhaleshwor Mahadev &amp; Chandragiri Hill</div>
+            <div class="item">Kaji Kalu Pande Samadhi &amp; Statue (Dahachok)</div>
+            <div class="item">Manakamana Temple (beside Kalu Pande memorial)</div>
+            <div class="item">Indra Daha / Indrasthan</div>
+            <div class="item">Thankot Mahalaxmi Temple</div>
+            <div class="item">Bishnu Devi Temple (Naikap / Tinthana)</div>
+            <div class="item">Chandragiri Cable Car (Thankot)</div>
+            <div class="item">Matatirtha (Mother's Day pond)</div>
+            <div class="item">Kalanki Chowk</div>
+            <div class="item">Kalanki Temple</div>
+        </div>
+        <h3>Research queue (unconfirmed)</h3>
+        <div id="queue">
+            <div class="item" style="cursor:default">Tinthana Gadhi (old hill fort): no source found, claim unconfirmed
+            </div>
+            <div class="item" style="cursor:default">Kotghar Thankot (armory/checkpoint): no source found, claim
+                unconfirmed</div>
+            <div class="item" style="cursor:default">Chandragiri Deurali (trade pass toward Chitlang): Wikipedia
+                mentions the Chandragiri pass route to Chitlang, but 'stone-paved caravan route' is unconfirmed</div>
+            <div class="item" style="cursor:default">Chandragiri Bhanjyang as one of 'four official trade crossings':
+                unconfirmed</div>
+        </div>
+        <h3 id="ftitle">Add a new place</h3>
+        <small>Click the map to set the location, or drag any marker to move it.</small>
+        <input id="f_name" placeholder="Name">
+        <input id="f_type" placeholder="Type (temple, pond, monument...)">
+        <textarea id="f_kids" rows="2" placeholder="Simple explanation for kids"></textarea>
+        <textarea id="f_hist" rows="4" placeholder="History, culture, festivals"></textarea>
+        <textarea id="f_src" rows="2" placeholder="Evidence (who told you, book, inscription, year)"></textarea>
+        <textarea id="f_links" rows="2" placeholder="Source links, one per line: label | https://..."></textarea>
+        <textarea id="f_unv" rows="2" placeholder="Not confirmed yet, one per line"></textarea>
+        <select id="f_status">
+            <option>to verify</option>
+            <option>partly verified</option>
+            <option>verified</option>
+        </select>
+        <input id="f_lat" placeholder="Latitude"><input id="f_lng" placeholder="Longitude">
+        <textarea id="f_eras" rows="4"
+            placeholder="3D eras, one per line: year | label | roof tiers (0-4) | damage (0-1) | evidence"></textarea>
+        <button onclick="savePlace()" id="b_save">Add place</button>
+        <button onclick="clearForm()" style="background:#777">New / Cancel</button>
+        <button onclick="delPlace()" id="b_del" style="background:#900;display:none">Delete</button>
+        <h3>Data</h3>
+        <button onclick="exportJSON()">Export (JSON)</button>
+        <button onclick="document.getElementById('imp').click()">Import</button>
+        <input type="file" id="imp" accept=".json" style="display:none" onchange="importJSON(this)">
+        <button onclick="resetAll()" style="background:#777">Reset to starter</button>
+    </div>
+    <div id="map"
+        class="leaflet-container leaflet-touch leaflet-retina leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom"
+        tabindex="0" style="position: relative;">
+        <div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(6px, 553px, 0px);">
+            <div class="leaflet-pane leaflet-tile-pane">
+                <div class="leaflet-layer " style="z-index: 1; opacity: 1;">
+                    <div class="leaflet-tile-container leaflet-zoom-animated"
+                        style="z-index: 17; transform: translate3d(412px, -220px, 0px) scale(0.25);"></div>
+                    <div class="leaflet-tile-container leaflet-zoom-animated"
+                        style="z-index: 18; transform: translate3d(334px, -250px, 0px) scale(0.5);"></div>
+                    <div class="leaflet-tile-container leaflet-zoom-animated"
+                        style="z-index: 19; transform: translate3d(223px, -167px, 0px) scale(1);"><img alt=""
+                            src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1509"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(186px, -207px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1509(1)"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(186px, -463px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1508"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(-70px, -207px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1510"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(442px, -207px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1509(2)"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(186px, 49px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1508(1)"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(-70px, -463px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1510(1)"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(442px, -463px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1508(2)"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(-70px, 49px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1510(2)"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(442px, 49px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1507"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(-326px, -207px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1511"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(698px, -207px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1507(1)"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(-326px, -463px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1511(1)"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(698px, -463px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1507(2)"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(-326px, 49px, 0px); opacity: 1;"><img
+                            alt="" src="./Chandragiri &amp; Kalanki Heritage Map demo_files/1511(2)"
+                            class="leaflet-tile leaflet-tile-loaded"
+                            style="width: 256px; height: 256px; transform: translate3d(698px, 49px, 0px); opacity: 1;">
+                    </div>
+                </div>
+            </div>
+            <div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated"
+                    width="1176" height="702" viewBox="-104 -611 1176 702"
+                    style="transform: translate3d(-104px, -611px, 0px);">
+                    <g></g>
+                </svg></div>
+            <div class="leaflet-pane leaflet-shadow-pane"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-shadow.png"
+                    class="leaflet-marker-shadow leaflet-zoom-animated" alt=""
+                    style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(338px, -89px, 0px);"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-shadow.png"
+                    class="leaflet-marker-shadow leaflet-zoom-animated" alt=""
+                    style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(372px, -163px, 0px);"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-shadow.png"
+                    class="leaflet-marker-shadow leaflet-zoom-animated" alt=""
+                    style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(372px, -163px, 0px);"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-shadow.png"
+                    class="leaflet-marker-shadow leaflet-zoom-animated" alt=""
+                    style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(368px, -161px, 0px);"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-shadow.png"
+                    class="leaflet-marker-shadow leaflet-zoom-animated" alt=""
+                    style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(379px, -153px, 0px);"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-shadow.png"
+                    class="leaflet-marker-shadow leaflet-zoom-animated" alt=""
+                    style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(425px, -134px, 0px);"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-shadow.png"
+                    class="leaflet-marker-shadow leaflet-zoom-animated" alt=""
+                    style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(354px, -124px, 0px);"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-shadow.png"
+                    class="leaflet-marker-shadow leaflet-zoom-animated" alt=""
+                    style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(380px, -113px, 0px);"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-shadow.png"
+                    class="leaflet-marker-shadow leaflet-zoom-animated" alt=""
+                    style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(448px, -134px, 0px);"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-shadow.png"
+                    class="leaflet-marker-shadow leaflet-zoom-animated" alt=""
+                    style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(458px, -137px, 0px);">
+            </div>
+            <div class="leaflet-pane leaflet-marker-pane"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-icon-2x.png"
+                    class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable"
+                    alt="Marker" tabindex="0" role="button"
+                    style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(338px, -89px, 0px); z-index: -89;"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-icon-2x.png"
+                    class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable"
+                    alt="Marker" tabindex="0" role="button"
+                    style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(372px, -163px, 0px); z-index: -163;"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-icon-2x.png"
+                    class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable"
+                    alt="Marker" tabindex="0" role="button"
+                    style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(372px, -163px, 0px); z-index: -163;"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-icon-2x.png"
+                    class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable"
+                    alt="Marker" tabindex="0" role="button"
+                    style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(368px, -161px, 0px); z-index: -161;"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-icon-2x.png"
+                    class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable"
+                    alt="Marker" tabindex="0" role="button"
+                    style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(379px, -153px, 0px); z-index: -153;"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-icon-2x.png"
+                    class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable"
+                    alt="Marker" tabindex="0" role="button"
+                    style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(425px, -134px, 0px); z-index: -134;"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-icon-2x.png"
+                    class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable"
+                    alt="Marker" tabindex="0" role="button"
+                    style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(354px, -124px, 0px); z-index: -124;"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-icon-2x.png"
+                    class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable"
+                    alt="Marker" tabindex="0" role="button"
+                    style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(380px, -113px, 0px); z-index: -113;"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-icon-2x.png"
+                    class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable"
+                    alt="Marker" tabindex="0" role="button"
+                    style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(448px, -134px, 0px); z-index: -134;"><img
+                    src="./Chandragiri &amp; Kalanki Heritage Map demo_files/marker-icon-2x.png"
+                    class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable"
+                    alt="Marker" tabindex="0" role="button"
+                    style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(458px, -137px, 0px); z-index: -137;">
+            </div>
+            <div class="leaflet-pane leaflet-tooltip-pane"></div>
+            <div class="leaflet-pane leaflet-popup-pane">
+                <div class="leaflet-popup  leaflet-zoom-animated"
+                    style="opacity: 1; transform: translate3d(373px, -197px, 0px); bottom: -7px; left: -154px;">
+                    <div class="leaflet-popup-content-wrapper">
+                        <div class="leaflet-popup-content" style="width: 261px;">
+                            <div style="max-width:260px"><b>Kaji Kalu Pande Samadhi &amp; Statue (Dahachok)</b><br><span
+                                    class="badge todo">⚠ partly verified</span> <small>Memorial / cremation site</small>
+                                <p><b>👧 For kids:</b> A memorial for Kalu Pande, the brave army commander of King
+                                    Prithvi Narayan Shah. He asked to be laid to rest on a hill from where he could see
+                                    his home, Gorkha.</p>
+                                <p><b>📜 History:</b> Kaji Vamshidhar 'Kalu' Pande (born c. 1713 AD / 1770 BS in Gorkha)
+                                    was a senior Kaji and military leader of the Gorkha kingdom. He was killed in the
+                                    First Battle of Kirtipur on Jestha 19, 1814 BS (May 1757); Gorkhali troops advanced
+                                    via Naikap, crossed the Balkhu Khola and met strong resistance at Tyanglaphant. By
+                                    his wish he was cremated at Dahachok, from where Gorkha can be seen. His swords are
+                                    kept at Bagh Bhairab Temple, Kirtipur. The memorial park has a samadhi, statue, view
+                                    tower, and is marked every year with a Memorial Day.</p>
+                                <p><b>🔎 Evidence:</b> Wikipedia (Kalu Pande), Spotlight Nepal (Memorial Day),
+                                    OnlineKhabar travelogue, Himalayan Times.</p>
+                                <p><b>Sources:</b> <a href="https://en.wikipedia.org/wiki/Kalu_Pande" target="_blank"
+                                        rel="noopener">Wikipedia: Kalu Pande</a> · <a
+                                        href="https://www.spotlightnepal.com/2024/06/02/defence-minister-paid-tributes-kalu-pande/"
+                                        target="_blank" rel="noopener">Spotlight Nepal: Memorial Day</a> · <a
+                                        href="https://english.onlinekhabar.com/?p=449716" target="_blank"
+                                        rel="noopener">OnlineKhabar travelogue</a> · <a
+                                        href="https://thehimalayantimes.com/ampArticle/192686" target="_blank"
+                                        rel="noopener">Himalayan Times</a></p>
+                                <p style="background:#fff3d6;padding:4px"><b>⚠ Not confirmed:</b><br>Headless body ran
+                                    about 50 feet: military lore, no source found<br>King spared because enemy followed
+                                    a rule against killing kings: from one Nepali Wikipedia citation only<br>Kalu Pande
+                                    warned the king not to attack Kirtipur: only in blogs, check Baburam Acharya /
+                                    Rishikesh Shah<br>Exact GPS of the samadhi: village coordinates used, please measure
+                                    on site</p><small>📍 approximate location</small><br><button onclick="editPlace(2)"
+                                    style="background:#2b6cb0">✏ Edit</button>
+                                <small>No time-travel eras yet — add eras in the data.</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="leaflet-popup-tip-container">
+                        <div class="leaflet-popup-tip"></div>
+                    </div><a class="leaflet-popup-close-button" role="button" aria-label="Close popup"
+                        href="file:///C:/Users/DELL/Downloads/chandragiri-heritage-map%20(4).html#close"><span
+                            aria-hidden="true">×</span></a>
+                </div>
+            </div>
+            <div class="leaflet-proxy leaflet-zoom-animated"
+                style="transform: translate3d(386379px, 220018px, 0px) scale(1024);"></div>
+        </div>
+        <div class="leaflet-control-container">
+            <div class="leaflet-top leaflet-left">
+                <div class="leaflet-control-zoom leaflet-bar leaflet-control"><a class="leaflet-control-zoom-in"
+                        href="file:///C:/Users/DELL/Downloads/chandragiri-heritage-map%20(4).html#" title="Zoom in"
+                        role="button" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></a><a
+                        class="leaflet-control-zoom-out"
+                        href="file:///C:/Users/DELL/Downloads/chandragiri-heritage-map%20(4).html#" title="Zoom out"
+                        role="button" aria-label="Zoom out" aria-disabled="false"><span aria-hidden="true">−</span></a>
+                </div>
+            </div>
+            <div class="leaflet-top leaflet-right">
+                <div class="leaflet-control-layers leaflet-control" aria-haspopup="true"><a
+                        class="leaflet-control-layers-toggle"
+                        href="file:///C:/Users/DELL/Downloads/chandragiri-heritage-map%20(4).html#" title="Layers"
+                        role="button"></a>
+                    <section class="leaflet-control-layers-list">
+                        <div class="leaflet-control-layers-base"><label><span><input type="radio"
+                                        class="leaflet-control-layers-selector" name="leaflet-base-layers_67"
+                                        checked="checked"><span> Street</span></span></label><label><span><input
+                                        type="radio" class="leaflet-control-layers-selector"
+                                        name="leaflet-base-layers_67"><span> Satellite</span></span></label></div>
+                        <div class="leaflet-control-layers-separator" style="display: none;"></div>
+                        <div class="leaflet-control-layers-overlays"></div>
+                    </section>
+                </div>
+            </div>
+            <div class="leaflet-bottom leaflet-left"></div>
+            <div class="leaflet-bottom leaflet-right">
+                <div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/"
+                        title="A JavaScript library for interactive maps"><svg aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"
+                            class="leaflet-attribution-flag">
+                            <path fill="#4C7BE1" d="M0 0h12v4H0z"></path>
+                            <path fill="#FFD500" d="M0 4h12v3H0z"></path>
+                            <path fill="#E0BC00" d="M0 7h12v1H0z"></path>
+                        </svg> Leaflet</a> <span aria-hidden="true">|</span> Tiles © Esri</div>
+            </div>
+        </div>
+    </div>
+    <div id="modal">
+        <div id="box">
+            <div style="display:flex;justify-content:space-between"><b id="mt"></b><button onclick="closeM()">Close
+                    ✕</button></div>
+            <canvas id="cv"></canvas>
+            <input type="range" id="sl" min="0" value="0">
+            <div id="ei"></div>
+            <div class="note">3D shapes are illustrative reconstructions built from the eras you enter. Only the dates
+                and evidence you verify are factual.</div>
+        </div>
+    </div>
+    <script src="./Chandragiri &amp; Kalanki Heritage Map demo_files/leaflet.min.js.download"></script>
+    <script src="./Chandragiri &amp; Kalanki Heritage Map demo_files/three.min.js.download"></script>
+    <script>
+        // ===== EDIT THIS DATA. status: "verified" or "to verify". eras: tiers = roof levels, ruin 0-1 = damage =====
+        const STARTER = [
+            {
+                id: 1, name: "Bhaleshwor Mahadev & Chandragiri Hill", type: "Hilltop temple / viewpoint", lat: 27.6661, lng: 85.2054, coords: "wikipedia",
+                kids: "A temple of Lord Shiva on top of a high hill. Long ago a king stood on this hill, looked down at the Kathmandu Valley, and dreamed of uniting Nepal!",
+                history: "Shiva temple (two-storey pagoda style) on Chandragiri Hill. Tradition links the name to 'bhala' (forehead) of Sati Devi. A scholarly article says the hill's shape looks like a 'bhale' (rooster), and in Nepal Bhasa the hill is called Gon:ga Danda. Prithvi Narayan Shah is said to have meditated here and first planned to take the Valley (folklore + temple information board, citing Prof. Dinesh Raj Panta). Festivals: Shivaratri and Mondays in Shrawan.",
+                evidence: "Wikipedia (Bhaleshwor Mahadev), Chandragiri Hills official site, NepJOL cultural-tourism article.",
+                sources: [["Wikipedia: Bhaleshwor Mahadev", "https://en.wikipedia.org/wiki/Bhaleshwor_Mahadev"], ["NepJOL article (rooster-hill shape)", "https://nepjol.info/index.php/nc/article/download/64391/49410/190947"]],
+                unverified: ["'Rooster crowed to wake Shiva' folklore: only the hill-shape idea is in the source I read", "Claim that Prithvi Narayan Shah was in disguise (1744): not confirmed", "Temple construction dates: not found"],
+                status: "partly verified",
+                eras: [{ year: "Past (add year)", label: "Older shrine (illustrative)", tiers: 1, ruin: 0, note: "ADD source: old photo or record" }, { year: "Present", label: "Two-storey pagoda temple", tiers: 2, ruin: 0, note: "Wikipedia describes a two-storey pagoda-style temple" }]
+            },
+            {
+                id: 2, name: "Kaji Kalu Pande Samadhi & Statue (Dahachok)", type: "Memorial / cremation site", lat: 27.7108, lng: 85.2283, coords: "approx",
+                kids: "A memorial for Kalu Pande, the brave army commander of King Prithvi Narayan Shah. He asked to be laid to rest on a hill from where he could see his home, Gorkha.",
+                history: "Kaji Vamshidhar 'Kalu' Pande (born c. 1713 AD / 1770 BS in Gorkha) was a senior Kaji and military leader of the Gorkha kingdom. He was killed in the First Battle of Kirtipur on Jestha 19, 1814 BS (May 1757); Gorkhali troops advanced via Naikap, crossed the Balkhu Khola and met strong resistance at Tyanglaphant. By his wish he was cremated at Dahachok, from where Gorkha can be seen. His swords are kept at Bagh Bhairab Temple, Kirtipur. The memorial park has a samadhi, statue, view tower, and is marked every year with a Memorial Day.",
+                evidence: "Wikipedia (Kalu Pande), Spotlight Nepal (Memorial Day), OnlineKhabar travelogue, Himalayan Times.",
+                sources: [["Wikipedia: Kalu Pande", "https://en.wikipedia.org/wiki/Kalu_Pande"], ["Spotlight Nepal: Memorial Day", "https://www.spotlightnepal.com/2024/06/02/defence-minister-paid-tributes-kalu-pande/"], ["OnlineKhabar travelogue", "https://english.onlinekhabar.com/?p=449716"], ["Himalayan Times", "https://thehimalayantimes.com/ampArticle/192686"]],
+                unverified: ["Headless body ran about 50 feet: military lore, no source found", "King spared because enemy followed a rule against killing kings: from one Nepali Wikipedia citation only", "Kalu Pande warned the king not to attack Kirtipur: only in blogs, check Baburam Acharya / Rishikesh Shah", "Exact GPS of the samadhi: village coordinates used, please measure on site"],
+                status: "partly verified", eras: []
+            },
+            {
+                id: 3, name: "Manakamana Temple (beside Kalu Pande memorial)", type: "Small temple", lat: 27.7110, lng: 85.2285, coords: "approx",
+                kids: "A small temple of the wish-granting goddess Manakamana, right next to the memorial park.",
+                history: "Located about 50 yards from the memorial park. SOURCES DISAGREE on who built it: one hiking site says Gorkha soldiers built it after victory; one travelogue says history pages record Prithvi Narayan Shah built it in memory of Kalu Pande, and calls it a replica of the Gorkha Manakamana temple. Ask the local committee and record their account.",
+                evidence: "Danphe Adventure and OnlineKhabar travelogue (conflicting).",
+                sources: [["Danphe Adventure", "https://danpheadventure.com/?p=1332"], ["OnlineKhabar travelogue", "https://english.onlinekhabar.com/?p=449716"]],
+                unverified: ["Builder and year are unresolved"], status: "to verify", eras: []
+            },
+            {
+                id: 4, name: "Indra Daha / Indrasthan", type: "Sacred pond & shrines", lat: 27.7095, lng: 85.2260, coords: "approx",
+                kids: "A holy pond where, in the old stories, Lord Indra, king of the gods, took a bath. Thousands come to bathe here every year at full moon!",
+                history: "Pond with Shikhara and pagoda-style small temples holding stone images of Indra, Indrayani, Shaligram, Bhairav and Surya. Legend: Indra bathed here in Satya Yuga. Every Bhadra Shukla Purnima, the day after Indra Jatra in Basantapur, a bathing fair draws thousands (tens of thousands per Nepalnews). Visitors also keep an all-night vigil. About 9 km from Kalanki; area about 200 ropani (per ward official). A NepJOL study documents the myths and history.",
+                evidence: "NepJOL study 'Myths and History of Indrathan, Dahachowk', OnlineKhabar, Nepalnews, Tourism Info Nepal.",
+                sources: [["NepJOL study", "https://nepjol.info/index.php/nc/article/view/64398"], ["Nepalnews: fair", "https://english.nepalnews.com/?p=33350"], ["OnlineKhabar travelogue", "https://english.onlinekhabar.com/?p=449716"]],
+                unverified: ["Sage Gautama's curse story: not found in sources I read", "Rain-making prayers to Indra, Indrayani and Vasuki Nag: not found", "Exact GPS: approximate"],
+                status: "partly verified", eras: []
+            },
+            {
+                id: 5, name: "Thankot Mahalaxmi Temple", type: "Newar temple (Sindoor Jatra)", lat: 27.7050, lng: 85.2330, coords: "approx",
+                kids: "Every year the goddess Mahalaxmi and Ganesh are carried around the town in decorated palanquins covered in red powder!",
+                history: "Mahalaxmi Jatra (Sindoor Jatra) in Thankot, Chandragiri-4, celebrated by the local Newar community with palanquins of Mahalaxmi and Ganesh. Thankot is also named in a Kirat chronicle as an early capital (cited in Lalitpur's heritage report).",
+                evidence: "Setopati; Lalitpur Metropolitan City heritage report.",
+                sources: [["Setopati", "https://en.setopati.com/social/167589"]],
+                unverified: ["Temple age and building history: not found", "Exact GPS: approximate, please measure"], status: "partly verified", eras: []
+            },
+            {
+                id: 6, name: "Bishnu Devi Temple (Naikap / Tinthana)", type: "Temple, Saat Gaule Jatra", lat: 27.6930, lng: 85.2650, coords: "approx",
+                kids: "A temple of the goddess Bishnu Devi where people from seven villages come together for a big festival.",
+                history: "A local blog says Saat Gaule Jatra is held here by seven villages (Naikap, Satungal, Boshigaun, Nunkot, Tinthana, Machhegaun, Kirtipur). Note: Kirtipur municipality also records a separate Bishnudevi-Balkumari jatra in Panga in Mangsir. These may be different temples, so confirm which one this is.",
+                evidence: "Satungal local blog; Kirtipur Municipality heritage page.",
+                sources: [["Local blog", "https://satungal.blogspot.com/2017/07"], ["Kirtipur Municipality", "https://kirtipurmun.gov.np/heritage/jal-binayak"]],
+                unverified: ["Which Bishnu Devi temple the Google listing means", "Mangsir jatra claim in the pasted text: unconfirmed", "Exact GPS: placeholder, replace on site"], status: "to verify", eras: []
+            },
+            {
+                id: 7, name: "Chandragiri Cable Car (Thankot)", type: "Modern attraction", lat: 27.6870, lng: 85.2160, coords: "approx",
+                kids: "A cable car that lifts visitors up Chandragiri Hill.",
+                history: "Operated by Chandragiri Hills Ltd. The company says the 2015 earthquakes did not damage the construction. ADD: opening date from the operator.",
+                evidence: "Chandragiri Hills official site.", sources: [["Chandragiri Hills", "https://www.chandragirihills.com/?p=2248"]],
+                unverified: ["Opening year (I have not verified it)"], status: "to verify", eras: []
+            },
+            {
+                id: 8, name: "Matatirtha (Mother's Day pond)", type: "Sacred pond", lat: 27.6806, lng: 85.2342, coords: "approx",
+                kids: "A holy pond where people remember their mothers.", history: "Listed as a cultural site in the Chandragiri area. ADD: legend and dates from local elders.",
+                evidence: "NepJOL cultural tourism article lists it.", sources: [["NepJOL", "https://nepjol.info/index.php/nc/article/download/64391/49410/190947"]],
+                unverified: ["Legend, festival date, exact GPS"], status: "to verify", eras: []
+            },
+            {
+                id: 9, name: "Kalanki Chowk", type: "Junction / gateway", lat: 27.6933, lng: 85.2810, coords: "approx",
+                kids: "A busy crossing where roads from the west enter Kathmandu.", history: "Indra Daha is about 9 km from here. ADD: local history.",
+                evidence: "TO ADD", sources: [], unverified: ["Everything except the Indra Daha distance"], status: "to verify", eras: []
+            }
+        ];
+        // Research queue: from Google listings. NOT confirmed, no coordinates or history found yet. Visit and document.
+        const QUEUE = ["Tinthana Gadhi (old hill fort): no source found, claim unconfirmed", "Kotghar Thankot (armory/checkpoint): no source found, claim unconfirmed", "Chandragiri Deurali (trade pass toward Chitlang): Wikipedia mentions the Chandragiri pass route to Chitlang, but 'stone-paved caravan route' is unconfirmed", "Chandragiri Bhanjyang as one of 'four official trade crossings': unconfirmed"];
+        let DATA = null;
+        try { DATA = JSON.parse(localStorage.getItem("heritage_v3") || "null") } catch (e) { }
+        if (!DATA) { let old = []; try { old = JSON.parse(localStorage.getItem("heritage_user") || "[]") } catch (e) { } DATA = STARTER.concat(old) }
+        const map = L.map("map").setView([27.69, 85.24], 12);
+        const esri = (n, l) => L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/" + n + "/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles © Esri", maxZoom: 19 });
+        const street = esri("World_Street_Map").addTo(map), sat = esri("World_Imagery");
+        L.control.layers({ "Street": street, "Satellite": sat }).addTo(map);
+        let markers = [], pick;
+        const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        function render() {
+            markers.forEach(m => m.remove()); markers = []; const list = document.getElementById("list"); list.innerHTML = "";
+            DATA.forEach(p => {
+                const ok = p.status === "verified";
+                const h = `<div style="max-width:260px"><b>${esc(p.name)}</b><br><span class="badge ${ok ? "ok" : "todo"}">${ok ? "✔ verified" : "⚠ " + esc(p.status || "to verify")}</span> <small>${esc(p.type)}</small>
+<p><b>👧 For kids:</b> ${esc(p.kids)}</p><p><b>📜 History:</b> ${esc(p.history)}</p><p><b>🔎 Evidence:</b> ${esc(p.evidence)}</p>${p.sources && p.sources.length ? "<p><b>Sources:</b> " + p.sources.map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(" · ") + "</p>" : ""}${p.unverified && p.unverified.length ? "<p style=\"background:#fff3d6;padding:4px\"><b>⚠ Not confirmed:</b><br>" + p.unverified.map(esc).join("<br>") + "</p>" : ""}${p.coords === "approx" ? "<small>📍 approximate location</small><br>" : ""}<button onclick="editPlace(${p.id})" style="background:#2b6cb0">✏ Edit</button>
+${p.eras && p.eras.length ? `<button onclick="openM(${p.id})">🕰 3D Time Travel</button>` : "<small>No time-travel eras yet — add eras in the data.</small>"}</div>`;
+                const m = L.marker([p.lat, p.lng], { draggable: true }).addTo(map).bindPopup(h); m.on("dragend", () => { const c = m.getLatLng(); p.lat = +c.lat.toFixed(5); p.lng = +c.lng.toFixed(5); p.coords = "manual"; save(); if (editId === p.id) { f_lat.value = p.lat; f_lng.value = p.lng } }); markers.push(m);
+                const d = document.createElement("div"); d.className = "item"; d.textContent = p.name; d.onclick = () => { map.setView([p.lat, p.lng], 15); m.openPopup() }; list.appendChild(d)
+            });
+            save();
+            const q = document.getElementById("queue"); if (q) q.innerHTML = QUEUE.map(x => "<div class=item style=cursor:default>" + esc(x) + "</div>").join("")
+        }
+        map.on("click", e => { if (editId && !confirm("Move this place to the clicked spot?")) return; f_lat.value = e.latlng.lat.toFixed(5); f_lng.value = e.latlng.lng.toFixed(5); if (pick) pick.remove(); pick = L.circleMarker(e.latlng, { color: "red" }).addTo(map) });
+        let editId = null;
+        function save() { try { localStorage.setItem("heritage_v3", JSON.stringify(DATA)) } catch (e) { } }
+        const FIELDS = ["f_name", "f_type", "f_kids", "f_hist", "f_src", "f_links", "f_unv", "f_eras", "f_lat", "f_lng"];
+        function clearForm() { FIELDS.forEach(i => document.getElementById(i).value = ""); f_status.value = "to verify"; editId = null; ftitle.textContent = "Add a new place"; b_save.textContent = "Add place"; b_del.style.display = "none"; if (pick) { pick.remove(); pick = null } }
+        function editPlace(id) {
+            const p = DATA.find(x => x.id === id); if (!p) return; editId = id; map.closePopup();
+            f_name.value = p.name; f_type.value = p.type || ""; f_kids.value = p.kids || ""; f_hist.value = p.history || ""; f_src.value = p.evidence || "";
+            f_links.value = (p.sources || []).map(x => x[0] + " | " + x[1]).join("\n"); f_unv.value = (p.unverified || []).join("\n");
+            f_status.value = p.status || "to verify"; f_lat.value = p.lat; f_lng.value = p.lng;
+            f_eras.value = (p.eras || []).map(e => [e.year, e.label, e.tiers, e.ruin, e.note].join(" | ")).join("\n");
+            ftitle.textContent = "Editing: " + p.name; b_save.textContent = "Save changes"; b_del.style.display = "inline-block";
+            document.getElementById("side").scrollTo({ top: document.getElementById("ftitle").offsetTop - 10, behavior: "smooth" })
+        }
+        const lines = v => v.split("\n").map(x => x.trim()).filter(Boolean);
+        function savePlace() {
+            if (!f_name.value || !f_lat.value || !f_lng.value) return alert("Need a name and a location (click the map)");
+            const old = editId && DATA.find(x => x.id === editId);
+            const o = {
+                id: editId || Date.now(), name: f_name.value.trim(), type: f_type.value.trim(), lat: +f_lat.value, lng: +f_lng.value,
+                coords: old && old.lat === +f_lat.value && old.lng === +f_lng.value ? old.coords : "manual",
+                kids: f_kids.value.trim(), history: f_hist.value.trim(), evidence: f_src.value.trim(), status: f_status.value,
+                sources: lines(f_links.value).map(l => { const p = l.split("|"); const u = (p[1] || "").trim(); return [p[0].trim(), /^https?:\/\//.test(u) ? u : ""] }).filter(x => x[1]),
+                unverified: lines(f_unv.value),
+                eras: lines(f_eras.value).map(l => { const p = l.split("|").map(x => x.trim()); return { year: p[0] || "", label: p[1] || "", tiers: Math.min(4, Math.max(0, parseInt(p[2]) || 0)), ruin: Math.min(1, Math.max(0, parseFloat(p[3]) || 0)), note: p[4] || "" } })
+            };
+            if (editId) { DATA[DATA.findIndex(x => x.id === editId)] = o } else DATA.push(o);
+            const id = o.id; clearForm(); render(); const m = markers[DATA.findIndex(x => x.id === id)]; if (m) { map.setView([o.lat, o.lng], 15); m.openPopup() }
+        }
+        function delPlace() { if (editId && confirm("Delete this place?")) { DATA = DATA.filter(x => x.id !== editId); clearForm(); render() } }
+        function importJSON(inp) { const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!Array.isArray(d)) throw 0; DATA = d; clearForm(); render() } catch (e) { alert("That file is not valid heritage data") } }; r.readAsText(inp.files[0]); inp.value = "" }
+        function resetAll() { if (confirm("Erase ALL your edits and go back to the starter data? Export first!")) { try { localStorage.removeItem("heritage_v3") } catch (e) { } location.reload() } }
+        function exportJSON() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" })); a.download = "heritage-data.json"; a.click() }
+        // ===== 3D =====
+        let R, S, C, grp, cur, raf, drag = false, px = 0;
+        function build(e) {
+            if (grp) S.remove(grp); grp = new THREE.Group();
+            const mat = c => new THREE.MeshLambertMaterial({ color: c });
+            const base = new THREE.Mesh(new THREE.BoxGeometry(5, .5, 5), mat(0xbdb3a2)); base.position.y = .25; grp.add(base);
+            const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.6, 2.6), mat(0xb5532e)); body.position.y = 1.3; grp.add(body);
+            const n = Math.max(0, e.tiers), ru = e.ruin || 0;
+            for (let i = 0; i < n; i++) {
+                const w = 3.8 - i * .7, y = 2.4 + i * 1.1;
+                if (ru > 0 && i >= n - Math.ceil(ru * n)) continue;
+                const r = new THREE.Mesh(new THREE.ConeGeometry(w * .72, .9, 4), mat(0xc99a3b)); r.position.y = y; r.rotation.y = Math.PI / 4; r.rotation.z = ru * .15 * (i % 2 ? 1 : -1); grp.add(r)
+            }
+            if (!ru || ru < .5) { const sp = new THREE.Mesh(new THREE.ConeGeometry(.25, 1, 8), mat(0xffd54a)); sp.position.y = 2.4 + n * 1.1 + .1; grp.add(sp) }
+            body.scale.y = 1 - ru * .4; S.add(grp)
+        }
+        function openM(id) {
+            cur = DATA.find(p => p.id === id); modal.style.display = "flex"; mt.textContent = cur.name + " — 3D Time Travel";
+            if (!R) {
+                R = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); S = new THREE.Scene(); C = new THREE.PerspectiveCamera(45, 2, .1, 100); C.position.set(7, 6, 9); C.lookAt(0, 2, 0);
+                S.add(new THREE.AmbientLight(0xffffff, .7)); const d = new THREE.DirectionalLight(0xffffff, .8); d.position.set(5, 10, 5); S.add(d);
+                cv.onpointerdown = e => { drag = true; px = e.clientX }; addEventListener("pointerup", () => drag = false);
+                addEventListener("pointermove", e => { if (drag && grp) { grp.rotation.y += (e.clientX - px) * .01; px = e.clientX } })
+            }
+            sl.max = cur.eras.length - 1; sl.value = 0; sl.oninput = show; show();
+            const w = cv.clientWidth; R.setSize(w, 340, false); C.aspect = w / 340; C.updateProjectionMatrix();
+            cancelAnimationFrame(raf); (function a() { raf = requestAnimationFrame(a); if (grp && !drag) grp.rotation.y += .004; R.render(S, C) })()
+        }
+        function show() { const e = cur.eras[+sl.value]; build(e); ei.innerHTML = `<p><b>${esc(e.year)}</b> — ${esc(e.label)}</p><p><b>Evidence / reconstruction:</b> ${esc(e.note)}</p><small>Era ${+sl.value + 1} of ${cur.eras.length}. Drag the model to rotate.</small>` }
+        function closeM() { modal.style.display = "none"; cancelAnimationFrame(raf) }
+        render();
+    </script>
+</body>
+
+</html>
