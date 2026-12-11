@@ -1,0 +1,23 @@
+{
+  "id": "kathmandu-durbar",
+  "name": "Kathmandu Durbar Square",
+  "nepaliName": "हनुमानढोका",
+  "subtitle": "Old royal palace square",
+  "location": [85.307, 27.7042],
+  "camera": {
+    "bearing": -20,
+    "zoom": 17.5,
+    "spanMeters": 200,
+    "pitch": 52
+  },
+  "description": "Hanuman Dhoka palace, the Taleju temple and the Kumari Ghar, home of the living goddess, crowd around the square. Several buildings were damaged in the 2015 earthquake and have been under restoration.",
+  "background": "The city’s name is often traced to Kasthamandap, a wooden pavilion beside the square that fell in the 2015 earthquake. Malla kings built most of the older courtyards, and the Shah rulers added the palace wings. The square was the seat of royal power for centuries.",
+  "facts": [
+    ["Built", "Malla and Shah eras"],
+    ["World Heritage", "Listed 1979"],
+    ["Festival", "Indra Jatra, autumn"]
+  ],
+  "tip": "Start at the Hanuman Dhoka palace and finish in the Kumari Ghar courtyard.",
+  "verification": "Awaiting local review",
+  "places": []
+}

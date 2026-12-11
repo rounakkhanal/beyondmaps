@@ -1,0 +1,23 @@
+{
+  "id": "changu-narayan",
+  "name": "Changu Narayan",
+  "nepaliName": "चाँगुनारायण",
+  "subtitle": "Hilltop Vishnu temple",
+  "location": [85.427889, 27.716278],
+  "camera": {
+    "bearing": 120,
+    "zoom": 17.8,
+    "spanMeters": 91,
+    "pitch": 48
+  },
+  "description": "A two-roofed pagoda stands among stone sculptures and carved pillars. An inscription here dating to 464 CE is among the oldest found in Nepal.",
+  "background": "The oldest known inscription in the valley, set up for the Licchavi king Manadeva, stands in the courtyard. The temple was rebuilt after a fire in 1702, but many of its stone carvings are far older. A kneeling Garuda faces the main shrine.",
+  "facts": [
+    ["Faith", "Hinduism, Vishnu"],
+    ["World Heritage", "Listed 1979"],
+    ["Inscription", "464 CE"]
+  ],
+  "tip": "Pair it with Bhaktapur. The quiet hill village below is good for a walk.",
+  "verification": "Awaiting local review",
+  "places": []
+}

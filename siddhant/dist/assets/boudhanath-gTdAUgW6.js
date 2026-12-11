@@ -1,0 +1,1 @@
+var e={parts:[[`stupa`,0,0,17,2.3],[`ring`,0,0,60,36,11,6]],satellites:[],exclusionZones:[[0,0,82]]};export{e as default};

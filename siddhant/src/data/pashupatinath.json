@@ -1,0 +1,169 @@
+{
+  "id": "pashupatinath",
+  "name": "Pashupatinath",
+  "nepaliName": "पशुपतिनाथ",
+  "subtitle": "Shiva temple on the Bagmati",
+  "location": [85.34865, 27.71065],
+  "camera": {
+    "bearing": -38,
+    "zoom": 18.1,
+    "spanMeters": 120,
+    "pitch": 53
+  },
+  "description": "A two-tiered gilded pagoda on the western Bagmati bank surrounded by four cardinal gates, Nandi bull, cremation ghats, and the 15 East Bank Shivalayas. Inner courtyard entry is Hindu-only; non-Hindus view freely from the East Bank.",
+  "background": "Built in its present two-tiered Newar pagoda form in the late 17th century (though Licchavi inscriptions trace worship back to the 5th century), Pashupatinath is Nepal’s holiest Shiva shrine. The western bank holds the gilded main temple, silver-plated cardinal doors, Nandi statue, and Arya & Bhasmeshwar cremation ghats; across the Bagmati footbridges sit the 15 domed Pandra Shivalaya shrines and elevated eastern terraces.",
+  "facts": [
+    ["Faith", "Hinduism, Shiva (Pashupati)"],
+    ["Hours", "4:00 AM – 9:00 PM (Aarti ~6:00 PM)"],
+    ["Entry Fee", "NPR 1,000 (Foreign/SAARC/CN); Free (NP/IN)"],
+    ["World Heritage", "UNESCO Listed 1979"]
+  ],
+  "tip": "Park at Tilganga, Bankali, or drop off at Gaushala Chowk (inner core is pedestrian-only). Non-Hindus can view Nandi from the West Gate barrier, then cross the Bagmati bridge to Pandra Shivalaya for the evening Bagmati Aarati.",
+  "verification": "Awaiting local review",
+  "gates": [
+    [
+      "West Gate (Main Entrance)",
+      "Primary pilgrim entrance from the Gaushala pedestrian street; houses the large brass Nandi bull facing the silver west sanctum door. Non-Hindus may view up to this threshold."
+    ],
+    [
+      "East Gate (Arya Ghat)",
+      "Opens directly from the eastern sanctum wall down stone steps onto Arya Ghat and the Bagmati pedestrian footbridge."
+    ],
+    [
+      "South Gate",
+      "Connects southern pilgrim walkways and foreign-visitor routes toward Bhasmeshwar Ghat and East Bank bridges."
+    ],
+    [
+      "North Gate (Umakunda)",
+      "Northern access corridor connecting toward Gaurighat, Umakunda, and Guheshwari."
+    ]
+  ],
+  "parking": [
+    [
+      "Tilganga Corridor Parking",
+      "Primary southern parking lot for tourist vans, buses, and visitor cars near Tilganga Bagmati Bridge; close to PADT foreign visitor ticket counter."
+    ],
+    [
+      "Bankali / Bhandarkhal Parking",
+      "Designated outer parking beside Bankali Woodland on the southwest approach (used for organizational, overflow, and visitor vehicles)."
+    ],
+    [
+      "Gaushala Chowk Drop-Off",
+      "Main Ring Road taxi and public transit drop-off (~5–8 min walk east through pedestrian market stalls to West Gate)."
+    ],
+    [
+      "Guheshwari / Northern Access",
+      "Parking corridor on the northeast side for visitors arriving via Boudha / Chabahil (Sifal Ground also serves as major festival overflow)."
+    ]
+  ],
+  "places": [
+    {
+      "id": "main-temple-nandi",
+      "name": "Main Temple & Nandi",
+      "kind": "view",
+      "location": [85.34865, 27.71065],
+      "zoom": 18.2,
+      "bearing": -38,
+      "note": "Two-tiered gilded pagoda with silver-plated cardinal doors and the kneeling brass Nandi bull in the West Courtyard (Hindu-only inside)."
+    },
+    {
+      "id": "west-gate",
+      "name": "West Gate",
+      "kind": "gate",
+      "location": [85.3484, 27.71065],
+      "zoom": 18.3,
+      "bearing": 72,
+      "note": "Primary entrance facing Gaushala approach. Non-Hindus can look inside toward Nandi from the gate barrier."
+    },
+    {
+      "id": "east-gate-arya-ghat",
+      "name": "East Gate & Arya Ghat",
+      "kind": "gate",
+      "location": [85.3489, 27.71065],
+      "zoom": 18.2,
+      "bearing": -85,
+      "note": "Eastern sanctum gate opening onto Arya Ghat cremation platforms and the Bagmati pedestrian footbridge."
+    },
+    {
+      "id": "south-gate",
+      "name": "South Gate",
+      "kind": "gate",
+      "location": [85.34865, 27.71042],
+      "zoom": 18.2,
+      "bearing": 0,
+      "note": "Southern courtyard portal leading toward Bhasmeshwar Ghat and the East Bank footbridge."
+    },
+    {
+      "id": "north-gate",
+      "name": "North Gate",
+      "kind": "gate",
+      "location": [85.34865, 27.71088],
+      "zoom": 18.2,
+      "bearing": 160,
+      "note": "Northern courtyard entrance connecting to Gaurighat and Umakunda."
+    },
+    {
+      "id": "pandra-shivalaya",
+      "name": "Pandra Shivalaya",
+      "kind": "view",
+      "location": [85.34908, 27.71032],
+      "zoom": 18.1,
+      "bearing": -115,
+      "note": "Linear row of 15 domed Shiva shrines & stone viewing terraces on the East Bank—best open spot for evening Bagmati Aarati (~6:00 PM)."
+    },
+    {
+      "id": "gorakhnath-mrigasthali",
+      "name": "Gorakhnath & Mrigasthali",
+      "kind": "view",
+      "location": [85.3502, 27.7122],
+      "zoom": 17.8,
+      "bearing": -50,
+      "note": "Hilltop Shikhara & Vishwaroopa shrine nestled inside forested Mrigasthali (Sleshmantak) northeast of the main temple."
+    },
+    {
+      "id": "guheshwari-temple",
+      "name": "Guheshwari Temple",
+      "kind": "view",
+      "location": [85.3533, 27.7111],
+      "zoom": 17.8,
+      "bearing": -40,
+      "note": "Revered Shaktipeeth courtyard pagoda east along the Bagmati River near the northern approach."
+    },
+    {
+      "id": "tilganga-parking",
+      "name": "Tilganga Parking",
+      "kind": "park",
+      "location": [85.3502, 27.7052],
+      "zoom": 16.4,
+      "bearing": -25,
+      "note": "Main southern visitor/tourist vehicle parking near Tilganga Bridge & PADT ticket counter (~6 min walk north along Bagmati)."
+    },
+    {
+      "id": "bankali-parking",
+      "name": "Bankali Parking",
+      "kind": "park",
+      "location": [85.3455, 27.7075],
+      "zoom": 16.5,
+      "bearing": 20,
+      "note": "Southwest woodland perimeter parking beside Bankali & Bhandarkhal (~5 min walk northeast to West Gate)."
+    },
+    {
+      "id": "gaushala-drop-off",
+      "name": "Gaushala Drop-Off",
+      "kind": "park",
+      "location": [85.3435, 27.7095],
+      "zoom": 16.3,
+      "bearing": 75,
+      "note": "Main Ring Road taxi & transit drop-off; walk ~450m east through the pedestrian market corridor to West Gate."
+    },
+    {
+      "id": "guheshwari-parking",
+      "name": "Guheshwari Parking",
+      "kind": "park",
+      "location": [85.3526, 27.7118],
+      "zoom": 16.4,
+      "bearing": -115,
+      "note": "Northern vehicle approach near Guheshwari for visitors arriving from Boudhanath or Chabahil."
+    }
+  ]
+}

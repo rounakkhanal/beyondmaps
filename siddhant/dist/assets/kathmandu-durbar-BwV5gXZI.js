@@ -1,0 +1,1 @@
+var e={parts:[[`court`,10,28,30,22,12,6],[`pagoda`,10,28,5,5,3.2,3],[`pagoda`,-10,72,7,3,5,4],[`pagoda`,-34,-22,4,3,2.2,3],[`court`,-46,-62,9,9,11,3],[`pagoda`,22,-10,4.5,3,2.2,3]],satellites:[],exclusionZones:[[0,0,72]]};export{e as default};

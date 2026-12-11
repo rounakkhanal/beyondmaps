@@ -1,0 +1,23 @@
+{
+  "id": "patan-durbar",
+  "name": "Patan Durbar Square",
+  "nepaliName": "पाटन दरबार",
+  "subtitle": "Newar temples in Lalitpur",
+  "location": [85.3251, 27.6728],
+  "camera": {
+    "bearing": 60,
+    "zoom": 17.5,
+    "spanMeters": 176,
+    "pitch": 52
+  },
+  "description": "Temples, courtyards and carved wooden windows line the square. The stone Krishna Mandir, from 1637, faces the old royal palace, which now houses the Patan Museum.",
+  "background": "Patan, also called Lalitpur, is known as the city of fine arts. Three royal courtyards open behind the palace front: Mul Chowk, Sundari Chowk and Keshav Narayan Chowk. The Newar craftsmen of Patan are still famous for lost-wax bronze casting.",
+  "facts": [
+    ["Built", "17th-century temples"],
+    ["Craft", "Bronze casting, wood carving"],
+    ["World Heritage", "Listed 1979"]
+  ],
+  "tip": "Step into the Patan Museum for its clear explanations of Newar art and building.",
+  "verification": "Awaiting local review",
+  "places": []
+}

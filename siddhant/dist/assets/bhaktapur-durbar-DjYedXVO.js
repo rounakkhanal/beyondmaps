@@ -1,0 +1,1 @@
+var e={parts:[[`block`,-20,24,32,12,14],[`block`,-54,-4,8,14,12],[`shikhara`,-4,-10,4,5],[`pagoda`,110,-110,6,5,2.4,5],[`pagoda`,140,-104,6,3,3,3],[`pillar`,-6,8,.9,8,`gold`]],satellites:[],exclusionZones:[[-22,12,68],[125,-107,46]]};export{e as default};

@@ -1,0 +1,24 @@
+// Deterministic map adapter for the browser tests; its terrain samples are synthetic.
+window.fixtureLayers={};window.fixturePaint={};window.fixtureAltitude=null;
+window.maplibregl={
+  Marker:class {setLngLat(){return this} addTo(){return this} remove(){}},
+  Map:class{
+    constructor(){this.events={};this.camera={zoom:11,bearing:0,pitch:0,center:[85.33,27.7]};window.fixtureMap=this;
+      setTimeout(()=>{this.emit('style.load');this.emit('render');},50);}
+    on(name,fn){(this.events[name]??=[]).push(fn)}
+    off(name,fn){this.events[name]=(this.events[name]||[]).filter(f=>f!==fn)}
+    emit(name,event={}){for(const f of this.events[name]||[])f(event)}
+    getStyle(){return {sources:{osm:{type:'vector'}},layers:[{id:'road',type:'line'},...Object.values(window.fixtureLayers)]}}
+    queryRenderedFeatures(){return [{layer:{source:'osm',type:'line'}}]}
+    addLayer(layer){window.fixtureLayers[layer.id]=layer}
+    addSource(){} setSky(){} setLight(){} setLayerZoomRange(){} setPaintProperty(id,k,v){window.fixturePaint[k]=v}
+    setTerrain(t){window.fixtureTerrain=t} resize(){} remove(){} setLayoutProperty(){}
+    getLayer(id){return window.fixtureLayers[id]} getCenter(){return this.camera.center}
+    getZoom(){return this.camera.zoom} getPitch(){return this.camera.pitch} getBearing(){return this.camera.bearing}
+    queryTerrainElevation(){return window.fixtureAltitude}
+    isMoving(){return false}stop(){}
+    jumpTo(options){Object.assign(this.camera,options);window.fixtureCamera=this.camera;this.emit('move');this.emit('moveend')}
+    easeTo(options){this.jumpTo(options)} flyTo(options){this.jumpTo(options)}
+    zoomTo(zoom){this.jumpTo({zoom})} fitBounds(){this.jumpTo({zoom:11,pitch:0})}
+  }
+};

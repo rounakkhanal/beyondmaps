@@ -1,0 +1,23 @@
+{
+  "id": "swayambhunath",
+  "name": "Swayambhunath",
+  "nepaliName": "स्वयम्भूनाथ",
+  "subtitle": "Hilltop stupa, the Monkey Temple",
+  "location": [85.29039, 27.71493],
+  "camera": {
+    "bearing": 70,
+    "zoom": 18,
+    "spanMeters": 112,
+    "pitch": 48
+  },
+  "description": "A long stone stairway climbs to a stupa that looks over the whole valley. Buddhist and Hindu shrines share the hilltop with prayer wheels, small chaityas and a troop of macaques.",
+  "background": "Legend says the bodhisattva Manjushri drained a lake to reveal the valley, and the hill’s self-arisen light became this stupa. Worship here is traditionally dated to around the 5th century. The painted eyes on the spire look out in the four directions.",
+  "facts": [
+    ["Faith", "Buddhism and Hinduism"],
+    ["World Heritage", "Listed 1979"],
+    ["Climb", "About 365 steps"]
+  ],
+  "tip": "Go at sunrise for clear views and thin crowds, and keep food and sunglasses away from the monkeys.",
+  "verification": "Awaiting local review",
+  "places": []
+}

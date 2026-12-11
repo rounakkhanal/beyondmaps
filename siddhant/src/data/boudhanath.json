@@ -1,0 +1,23 @@
+{
+  "id": "boudhanath",
+  "name": "Boudhanath",
+  "nepaliName": "बौद्धनाथ",
+  "subtitle": "Great stupa of Tibetan Buddhism",
+  "location": [85.362, 27.7215],
+  "camera": {
+    "bearing": 25,
+    "zoom": 18,
+    "spanMeters": 135,
+    "pitch": 54
+  },
+  "description": "A whitewashed dome and gold spire with painted Buddha eyes anchor Nepal’s Tibetan Buddhist community. Pilgrims walk the kora clockwise, spinning prayer wheels, past monasteries, shops and rooftop cafés.",
+  "background": "The thirteen tiers of the spire stand for the steps to enlightenment. The stupa became the centre of Tibetan Buddhist life in Nepal after many Tibetans settled in the valley from 1959, and monasteries now ring the plaza.",
+  "facts": [
+    ["Faith", "Tibetan Buddhism"],
+    ["World Heritage", "Listed 1979"],
+    ["Height", "About 36 m"]
+  ],
+  "tip": "Come near dusk when the butter lamps are lit, and walk clockwise like everyone else.",
+  "verification": "Awaiting local review",
+  "places": []
+}

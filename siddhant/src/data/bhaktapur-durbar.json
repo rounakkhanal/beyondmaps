@@ -1,0 +1,23 @@
+{
+  "id": "bhaktapur-durbar",
+  "name": "Bhaktapur Durbar Square",
+  "nepaliName": "भक्तपुर दरबार",
+  "subtitle": "Medieval royal square",
+  "location": [85.4283, 27.6722],
+  "camera": {
+    "bearing": -45,
+    "zoom": 17.2,
+    "spanMeters": 270,
+    "pitch": 50
+  },
+  "description": "Brick palaces, the Golden Gate and carved windows surround the square. A short walk east, the five-roofed Nyatapola temple, built in 1702, rises above Taumadhi Square.",
+  "background": "Bhaktapur means city of devotees. The Palace of 55 Windows and the Golden Gate were built under the Malla kings. Nyatapola stands on five stone plinths, and pairs of guardians, from wrestlers to lions and goddesses, line its stairs.",
+  "facts": [
+    ["Built", "Malla period"],
+    ["Landmark", "Nyatapola, 1702"],
+    ["Festival", "Bisket Jatra, April"]
+  ],
+  "tip": "Try juju dhau, the local king curd, on the way to Taumadhi Square.",
+  "verification": "Awaiting local review",
+  "places": []
+}
